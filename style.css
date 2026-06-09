@@ -1,0 +1,205 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace; /* Estilo terminal de computador */
+}
+
+body {
+    background-color: #030712;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background-image: url("https://img.freepik.com/fotos-premium/fundo-do-campo-de-estrelas-textura-de-fundo-estrelado-do-espaco-sideral_78899-1014.jpg") ;
+}
+
+/* Fundo Estelar Simples */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.15) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+    z-index: 1;
+}
+
+/* O Cartão Espacial (Painel) */
+.space-card {
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid #06b6d4; /* Borda Ciano Neon */
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.25);
+    text-align: center;
+    position: relative;
+    backdrop-filter: blur(8px);
+}
+
+h2 {
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: #06b6d4;
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+/* Campos de Entrada */
+.input-group {
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    color: #f8fafc;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #06b6d4;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+}
+
+/* Botões do Futuro */
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-space {
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    color: white;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+}
+
+.btn-space:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 4px 25px rgba(6, 182, 212, 0.7);
+}
+
+.btn-danger {
+    background: #ef4444;
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.6);
+}
+
+/* Caixa de Detalhes do Cookie */
+.cookie-box {
+    background: #020617;
+    border-left: 4px solid #10b981; /* Borda Verde */
+    padding: 20px;
+    border-radius: 4px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.indicator.pulsing {
+    width: 10px;
+    height: 10px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+    animation: pulse 1.5s infinite;
+}
+
+.neon-text {
+    color: #10b981;
+    text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+}
+
+.user-highlight {
+    color: #e11d48;
+    font-weight: bold;
+}
+
+.info-text {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+/* Mensagens de Alerta */
+.message {
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+.message.error {
+    background: rgba(0, 247, 4, 0.792);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+}
+
+/* Elementos Visuais Criativos Extras */
+.laser-line {
+    height: 2px;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.6; }
+}

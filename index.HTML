@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão Cookies: Painel de Controle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <div class="container">
+        
+        <div id="login-section" class="space-card">
+            <div class="radar"></div>
+            <h2>🛸 AUTENTICAÇÃO DE TRIPULAÇÃO</h2>
+            <p class="subtitle">Insira suas credenciais cósmicas para injetar o cookie de acesso.</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Astronauta (Use: admin)</label>
+                    <input type="text" id="username" required placeholder="ID do Tripulante" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="password">Código de Criptografia (Use: 123)</label>
+                    <input type="password" id="password" required placeholder="Senha Estelar">
+                </div>
+                <button type="submit" class="btn-space">INICIAR DECOLAGEM</button>
+            </form>
+            <div id="error-message" class="message error hidden"></div>
+        </div>
+
+        <div id="dashboard-section" class="space-card hidden">
+            <div class="laser-line"></div>
+            <h2>🚀 BEM-VINDO À CABINE DE COMANDO</h2>
+            <p>O motor de busca detectou o seu <strong>Cookie de Identificação</strong> válido.</p>
+            
+            <div class="cookie-box">
+                <div class="status-row">
+                    <span class="indicator pulsing"></span>
+                    <p><strong>Criptochip (Cookie):</strong> <span class="neon-text">Injetado com Sucesso</span></p>
+                </div>
+                <p><strong>Operador Conectado:</strong> <span id="user-display" class="user-highlight"></span></p>
+                <p class="info-text">⏰ <strong>Autodestruição do Cookie:</strong> O chip de sessão expira em 60 segundos por segurança. Atualize a página após esse tempo para ser ejetado.</p>
+            </div>
+
+            <button id="logout-btn" class="btn-danger">EJETAR TRIPULANTE (Deletar Cookie)</button>
+        </div>
+
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
