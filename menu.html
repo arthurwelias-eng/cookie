@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão Cookies: Menu do Astronauta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <div class="container">
+        <div class="space-card">
+            <div class="laser-line"></div>
+            <h2>🧭 MENU DO ASTRONAUTA</h2>
+            <p class="subtitle">Painel de navegação seguro — acessível apenas com o Criptochip válido.</p>
+
+            <div class="cookie-box">
+                <div class="status-row">
+                    <span class="indicator pulsing"></span>
+                    <p><strong>Criptochip (Cookie):</strong> <span class="neon-text">Ativo</span></p>
+                </div>
+                <p><strong>Operador Conectado:</strong> <span id="user-display" class="user-highlight"></span></p>
+                <p class="info-text">Escolha uma ação do menu abaixo. O acesso expira automaticamente em 60 segundos.</p>
+                <div class="input-group">
+                    <label>Tema</label>
+                    <select id="theme-select">
+                        <option value="dark">Escuro (padrão)</option>
+                        <option value="light">Claro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <button id="mission-btn" class="btn-space">Ver Missões</button>
+            </div>
+            <div class="input-group">
+                <button id="logs-btn" class="btn-space">Ver Logs de Bordo</button>
+            </div>
+            <div class="input-group">
+                <button id="settings-btn" class="btn-space">Configurações da Nave</button>
+            </div>
+
+            <button id="logout-btn" class="btn-danger">EJETAR TRIPULANTE (Logout)</button>
+        </div>
+    </div>
+
+    <script src="java.js"></script>
+    <script>
+        // Ao carregar a página, verifica se o cookie existe; caso contrário, redireciona para login
+        (function() {
+            const usuario = lerCriptochip('token_estelar');
+            if (!usuario) {
+                // Cookie ausente ou expirado -> volta para login
+                window.location.href = 'index.HTML';
+                return;
+            }
+            // Exibe o nome do usuário no menu
+            const userDisplay = document.getElementById('user-display');
+            userDisplay.textContent = usuario.toUpperCase();
+
+            // Carrega tema salvo do localStorage
+            const temaSalvo = localStorage.getItem('tema_preferido') || 'dark';
+            aplicarTema(temaSalvo);
+            document.getElementById('theme-select').value = temaSalvo;
+
+            // Listener para mudar tema
+            document.getElementById('theme-select').addEventListener('change', (e)=>{
+                aplicarTema(e.target.value);
+            });
+
+            // Botão de logout: destrói o cookie e volta para a tela de login
+            const logoutBtn = document.getElementById('logout-btn');
+            logoutBtn.addEventListener('click', () => {
+                destruirCriptochip('token_estelar');
+                window.location.href = 'index.HTML';
+            });
+
+            // Navegação para páginas dedicadas
+            document.getElementById('mission-btn').addEventListener('click', () => { window.location.href = 'missions.html'; });
+            document.getElementById('logs-btn').addEventListener('click', () => { window.location.href = 'logs.html'; });
+            document.getElementById('settings-btn').addEventListener('click', () => { window.location.href = 'settings.html'; });
+
+            // Observador simples: se o cookie expirar enquanto o usuário está na página, redireciona para login
+            setInterval(() => {
+                const atual = lerCriptochip('token_estelar');
+                if (!atual) window.location.href = 'index.HTML';
+            }, 1000);
+        })();
+    </script>
+</body>
+</html>

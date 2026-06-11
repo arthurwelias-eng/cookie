@@ -1,53 +1,77 @@
+<!-- Declaração do tipo de documento como HTML5 -->
 <!DOCTYPE html>
+<!-- Elemento raiz do documento com idioma definido para Português do Brasil -->
 <html lang="pt-BR">
+<!-- Cabeçalho do documento com metadados e links para estilos -->
 <head>
+    <!-- Define codificação de caracteres como UTF-8 -->
     <meta charset="UTF-8">
+    <!-- Configura o viewport para responsividade em dispositivos móveis -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título mostrado na aba do navegador -->
     <title>Missão Cookies: Painel de Controle</title>
+    <!-- Link para o arquivo de estilos CSS do projeto -->
     <link rel="stylesheet" href="style.css">
 </head>
+<!-- Corpo do documento visível ao usuário -->
 <body>
+    <!-- Elemento visual que representa o fundo estrelado -->
     <div class="stars"></div>
 
+    <!-- Container central que mantém o conteúdo principal alinhado -->
     <div class="container">
         
+        <!-- Seção de login com estilo de cartão espacial -->
         <div id="login-section" class="space-card">
+            <!-- Elemento decorativo: radar/efeito visual -->
             <div class="radar"></div>
+            <!-- Título da seção de autenticação -->
             <h2>🛸 AUTENTICAÇÃO DE TRIPULAÇÃO</h2>
+            <!-- Subtítulo que orienta o usuário sobre as credenciais -->
             <p class="subtitle">Insira suas credenciais cósmicas para injetar o cookie de acesso.</p>
             
+            <!-- Formulário de login usado para submissão dos dados -->
             <form id="login-form">
+                <!-- Grupo de entrada para o nome de usuário -->
                 <div class="input-group">
-                    <label for="username">Astronauta (Use: admin)</label>
+                    <!-- Label associada ao campo de usuário -->
+                    <label for="username">Astronauta</label>
+                    <!-- Campo de texto para inserir o ID do tripulante -->
                     <input type="text" id="username" required placeholder="ID do Tripulante" autocomplete="off">
                 </div>
+                <!-- Grupo de entrada para a senha -->
                 <div class="input-group">
-                    <label for="password">Código de Criptografia (Use: 123)</label>
+                    <!-- Label associada ao campo de senha -->
+                    <label for="password">Código de Criptografia</label>
+                    <!-- Campo de senha que oculta os caracteres digitados -->
                     <input type="password" id="password" required placeholder="Senha Estelar">
                 </div>
+                <!-- Botão que envia o formulário e aciona a tentativa de login -->
                 <button type="submit" class="btn-space">INICIAR DECOLAGEM</button>
             </form>
+            <!-- Link que mostra o formulário de cadastro -->
+            <p style="margin-top:12px; font-size:13px;">
+                <a href="#" id="show-register" style="color:#38bdf8; text-decoration:none;">Criar uma conta</a>
+            </p>
+            <!-- Formulário de registro inicialmente escondido -->
+            <form id="register-form" class="hidden">
+                <div class="input-group">
+                    <label for="reg-username">Novo Astronauta (mín. 3 caracteres)</label>
+                    <input type="text" id="reg-username" required placeholder="Novo ID do Tripulante" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="reg-password">Nova Senha (mín. 3 caracteres)</label>
+                    <input type="password" id="reg-password" required placeholder="Nova Senha Estelar">
+                </div>
+                <button type="submit" class="btn-space">CRIE SUA CONTA</button>
+                <p id="register-message" class="message hidden" style="margin-top:12px;"></p>
+            </form>
+            <!-- Área para exibir mensagens de erro durante autenticação -->
             <div id="error-message" class="message error hidden"></div>
         </div>
 
-        <div id="dashboard-section" class="space-card hidden">
-            <div class="laser-line"></div>
-            <h2>🚀 BEM-VINDO À CABINE DE COMANDO</h2>
-            <p>O motor de busca detectou o seu <strong>Cookie de Identificação</strong> válido.</p>
-            
-            <div class="cookie-box">
-                <div class="status-row">
-                    <span class="indicator pulsing"></span>
-                    <p><strong>Criptochip (Cookie):</strong> <span class="neon-text">Injetado com Sucesso</span></p>
-                </div>
-                <p><strong>Operador Conectado:</strong> <span id="user-display" class="user-highlight"></span></p>
-                <p class="info-text">⏰ <strong>Autodestruição do Cookie:</strong> O chip de sessão expira em 60 segundos por segurança. Atualize a página após esse tempo para ser ejetado.</p>
-            </div>
-
-            <button id="logout-btn" class="btn-danger">EJETAR TRIPULANTE (Deletar Cookie)</button>
         </div>
-
-    </div>
-    <script src="app.js"></script>
-</body>
-</html>
+        <!-- Script que contém a lógica de autenticação e gerenciamento de cookies -->
+        <script src="java.js"></script>
+    </body>
+    </html>

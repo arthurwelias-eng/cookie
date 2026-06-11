@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações da Nave — Missão Cookies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <div class="space-card">
+            <div class="laser-line"></div>
+            <h2>⚙️ CONFIGURAÇÕES DA NAVE</h2>
+            <p class="subtitle">Ajustes de visualização e preferências do operador.</p>
+
+            <div class="cookie-box">
+                <div class="status-row">
+                    <span class="indicator pulsing"></span>
+                    <p><strong>Operador:</strong> <span id="user-display" class="user-highlight"></span></p>
+                </div>
+                <div class="input-group">
+                    <label>Tema</label>
+                    <select id="theme-select">
+                        <option value="dark">Escuro (padrão)</option>
+                        <option value="light">Claro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <button id="back-menu" class="btn-space">Voltar ao Menu</button>
+            </div>
+            <button id="logout-btn" class="btn-danger">EJETAR TRIPULANTE (Logout)</button>
+        </div>
+    </div>
+
+    <script src="java.js"></script>
+    <script>
+        (function(){
+            const usuario = lerCriptochip('token_estelar');
+            if (!usuario) { window.location.href = 'index.HTML'; return; }
+            document.getElementById('user-display').textContent = usuario.toUpperCase();
+            document.getElementById('back-menu').addEventListener('click', ()=> window.location.href = 'menu.html');
+            document.getElementById('logout-btn').addEventListener('click', ()=> { destruirCriptochip('token_estelar'); window.location.href = 'index.HTML'; });
+            setInterval(()=>{ if (!lerCriptochip('token_estelar')) window.location.href='index.HTML'; }, 1000);
+
+            // Carrega tema salvo do localStorage
+            const temaSalvo = localStorage.getItem('tema_preferido') || 'dark';
+            aplicarTema(temaSalvo);
+            document.getElementById('theme-select').value = temaSalvo;
+            
+            // Listener para mudar tema
+            document.getElementById('theme-select').addEventListener('change', (e)=>{
+                aplicarTema(e.target.value);
+            });
+        })();
+    </script>
+</body>
+</html>
